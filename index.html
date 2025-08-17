@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Money Talks Tree — SIP & Mutual Fund Advisor (Arun Kumar, Gurugram)</title>
+  <meta name="description" content="Money Talks Tree — SEBI-compliant mutual fund distributor in Gurugram. SIP setup, ELSS, portfolio review and goal-based planning by Arun Kumar. Book a free consultation." />
+  <meta name="author" content="Arun Kumar" />
+  <meta name="keywords" content="SIP, Mutual Fund Distributor in Gurugram, Best SIP Plans in India, ELSS, SIP calculator" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#2563eb;
+      --accent-2:#1e3a8a;
+      --accent-3:#06b6d4;
+      --highlight:#facc15;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.85);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f0f9ff 0%, #ffffff 100%);color:#0f172a;line-height:1.5;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    header{padding:18px 0;display:flex;align-items:center;justify-content:space-between;animation:fadeDown 1s ease}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;box-shadow:0 8px 24px rgba(30,58,138,0.12)}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;transition:color .25s}
+    nav a:hover{color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:20px 0;animation:fadeUp 1.2s ease}
+    .hero-card{background:linear-gradient(180deg, rgba(37,99,235,0.06), rgba(30,58,138,0.03));border-radius:14px;padding:22px;box-shadow:0 12px 36px rgba(14,30,70,0.06)}
+    .hero h1{font-size:30px;margin:0 0 6px 0;color:var(--accent-2);line-height:1.08}
+    .hero p{margin:0 0 12px 0;color:var(--muted)}
+    .primary-cta{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;transition:transform .25s, box-shadow .25s}
+    .primary-cta:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(30,58,138,0.22)}
+    .secondary{display:inline-block;margin-left:12px;padding:10px 14px;border-radius:10px;background:#fff;border:1px solid #e6eef0;text-decoration:none;color:var(--accent-2);font-weight:600;transition:background .25s}
+    .secondary:hover{background:#f1f5f9}
+
+    .hero-meta{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#dbeafe;color:var(--accent-2);font-weight:700}
+
+    .grid{display:grid;gap:16px}
+    .services{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px}
+    .card{background:white;padding:16px;border-radius:12px;box-shadow:0 8px 26px rgba(10,15,20,0.06);transition:transform .25s, box-shadow .25s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,15,20,0.09)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* SIP calculator */
+    .calc-row{display:flex;flex-wrap:wrap;gap:8px}
+    .form-control{flex:1 1 160px;min-width:140px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type=number], input[type=text], input[type=email], select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0;transition:border .2s}
+    input:focus{border:1px solid var(--accent);outline:none;box-shadow:0 6px 18px rgba(37,99,235,0.08)}
+
+    /* Infographic & timeline */
+    .how-sip{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+    .steps{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+    .step{flex:1 1 170px;background:linear-gradient(180deg,white, #f8fafc);padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(14,30,70,0.04);text-align:center;transition:transform .25s}
+    .step:hover{transform:translateY(-6px)}
+    .step svg{width:48px;height:48px;margin-bottom:8px}
+
+    .timeline{background:linear-gradient(90deg,#ffffff, #f8fbff);padding:16px;border-radius:12px;margin-top:12px;box-shadow:0 8px 24px rgba(14,30,70,0.04)}
+    .timeline-track{height:6px;background:linear-gradient(90deg,var(--accent),var(--accent-3));border-radius:999px;margin:28px 0;position:relative}
+    .milestone{position:absolute;top:-14px;transform:translateX(-50%);text-align:center;cursor:pointer}
+    .milestone .dot{width:28px;height:28px;border-radius:50%;background:white;border:4px solid var(--accent-2);display:inline-block;box-shadow:0 10px 24px rgba(14,30,70,0.08)}
+    .milestone .label{margin-top:8px;font-weight:700;color:var(--accent-2)}
+    .growth-card{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(10,15,20,0.04);margin-top:12px}
+    .growth-amount{font-size:20px;font-weight:800;color:var(--accent-2)}
+
+    /* Testimonials */
+    .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+
+    details{background:#fff;padding:12px;border-radius:10px;border:1px solid #eef3f4;transition:all .25s}
+    summary{font-weight:700;cursor:pointer}
+    details[open]{background:#f9fafb;}
+
+    footer{padding:28px 0;color:var(--muted);animation:fadeUp 1s ease;margin-top:18px}
+
+    .whatsapp-float{position:fixed;right:18px;bottom:92px;z-index:9999;animation:bounce 2s infinite}
+    .whatsapp-float img{width:56px;height:56px;border-radius:14px;box-shadow:0 8px 30px rgba(30,58,138,0.25)}
+    .mobile-cta{display:none}
+    .mobile-cta a{position:fixed;left:12px;right:12px;bottom:14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:14px 18px;border-radius:12px;text-align:center;font-weight:800;z-index:9998;box-shadow:0 8px 30px rgba(37,99,235,0.3);text-decoration:none;animation:slideUp 1s ease}
+    .infographic{width:100%;max-height:220px;object-fit:contain;border-radius:10px;display:block;margin-top:10px}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+
+    @media(min-width:860px){
+      .hero{grid-template-columns:1fr 420px}
+      .how-sip{grid-template-columns:1fr 420px}
+      .hero h1{font-size:36px}
+      .mobile-cta{display:none}
+      .whatsapp-float{bottom:22px}
+    }
+    @media(max-width:859px){
+      .mobile-cta{display:block}
+    }
+
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MT</div>
+        <div>
+          <div style="font-weight:800">Money Talks Tree</div>
+          <div class="small muted">Arun Kumar — Mutual Fund Distributor · Gurugram</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#calculator">SIP Calculator</a>
+        <a href="#how">How SIP Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card card">
+          <div class="pill">SEBI-compliant • 4+ years experience</div>
+          <h1>Start Growing Your Wealth with SIPs and Mutual Funds</h1>
+          <p class="muted">Expert advice from Arun Kumar — Helping investors in Gurugram build long-term wealth through SIPs, ELSS and goal-based planning.</p>
+
+          <div style="margin-top:14px">
+            <a class="primary-cta" href="#contact">Start Your SIP Now</a>
+            <a class="secondary" href="#calculator">Calculate Returns</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <div style="font-weight:700">Free 15-min consultation</div>
+              <div class="small muted">Call / WhatsApp: <a href="tel:+919896363001">9896363001</a></div>
+            </div>
+            <div style="margin-left:auto" class="small muted">Based in Gurugram • Transparent fees</div>
+          </div>
+        </div>
+
+        <aside class="card" aria-hidden="false">
+          <h3 style="margin:0 0 6px 0">Quick Start</h3>
+          <p class="small muted">Answer 3 quick questions and Arun will reach out with a recommended starter SIP plan.</p>
+          <form id="quick-form" style="margin-top:12px;display:grid;gap:8px">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="tel" name="phone" placeholder="Mobile (e.g. 9896xxxxxx)" required />
+            <select name="amount">
+              <option value="500">₹500 / month</option>
+              <option value="1000">₹1,000 / month</option>
+              <option value="3000">₹3,000 / month</option>
+              <option value="5000">₹5,000 / month</option>
+            </select>
+            <button class="primary-cta" type="submit">Book Free Call</button>
+          </form>
+        </aside>
+      </section>
+
+      <section id="about" style="margin-top:22px">
+        <div class="card">
+          <h2>Meet Arun Kumar — Your Mutual Fund Expert</h2>
+          <p class="muted">Arun has 4+ years of experience helping individuals in Gurugram and nearby areas build wealth using SIPs, tax-saving ELSS funds and goal-based plans. He focuses on simple, disciplined investing and transparent advice. SEBI-compliant.</p>
+        </div>
+      </section>
+
+      <section id="services" style="margin-top:22px">
+        <h3>Our Services</h3>
+        <div class="services">
+          <div class="card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="float:right;opacity:0.85"><path d="M12 2v20" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <h4>SIP Setup</h4>
+            <p class="small muted">Start SIPs from ₹500/month with paperless KYC and personalized fund selection.</p>
+          </div>
+          <div class="card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="float:right;opacity:0.85"><path d="M3 12h18" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <h4>ELSS — Tax Saving Funds</h4>
+            <p class="small muted">Recommend ELSS funds to save tax under 80C while pursuing growth.</p>
+          </div>
+          <div class="card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="float:right;opacity:0.85"><path d="M4 6h16v12H4z" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <h4>Portfolio Review</h4>
+            <p class="small muted">Periodic reviews to rebalance and keep your goals on track.</p>
+          </div>
+          <div class="card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="float:right;opacity:0.85"><circle cx="12" cy="12" r="9" stroke="#1e3a8a" stroke-width="1.6"/></svg>
+            <h4>Goal-Based Planning</h4>
+            <p class="small muted">Custom plans for child education, retirement and wealth creation.</p>
+          </div>
+          <div class="card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" style="float:right;opacity:0.85"><path d="M3 7h18M7 7v14" stroke="#06b6d4" stroke-width="1.6"/></svg>
+            <h4>KYC & Onboarding</h4>
+            <p class="small muted">Paperless onboarding and ongoing support.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculator" style="margin-top:22px">
+        <h3>SIP Calculator</h3>
+        <div class="card" style="margin-top:10px">
+          <div class="calc-row">
+            <div class="form-control">
+              <label for="sip-amount">Monthly SIP Amount (₹)</label>
+              <input id="sip-amount" type="number" value="5000" min="100" />
+            </div>
+            <div class="form-control">
+              <label for="sip-years">Investment Period (years)</label>
+              <input id="sip-years" type="number" value="10" min="1" />
+            </div>
+            <div class="form-control">
+              <label for="sip-return">Expected Annual Return (%)</label>
+              <input id="sip-return" type="number" value="12" min="1" />
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button id="calc-btn" class="primary-cta">Calculate</button>
+            <div id="calc-result" style="font-weight:800;margin-left:8px;font-size:18px">≈ ₹0</div>
+            <img class="infographic" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect rx='12' width='100%' height='100%' fill='%23fff'/><g transform='translate(20,20)'><text x='0' y='20' font-size='18' font-family=\"Inter, Arial\" fill='%231e3a8a'>Projected Returns</text><g transform='translate(0,30)'><rect x='0' y='0' width='140' height='20' rx='8' fill='url(%23g)'/><text x='12' y='14' font-size='12' fill='white'>SIP discipline</text></g></g></svg>" alt="Investment infographic" />
+          </div>
+          <p class="small muted" style="margin-top:12px">Example: ₹5,000/month for 10 years = approx. ₹10.3L (based on 12% p.a.). This is an estimate, not guaranteed.</p>
+        </div>
+      </section>
+
+      <!-- How SIP Works (animated infographic) -->
+      <section id="how" style="margin-top:22px">
+        <h3>How SIP Works — Step by Step</h3>
+        <div class="how-sip">
+          <div>
+            <div class="steps">
+              <div class="step">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v6" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <div style="font-weight:800">Choose Goal</div>
+                <div class="small muted">Set an investment goal & timeframe.</div>
+              </div>
+              <div class="step">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <div style="font-weight:800">Start SIP</div>
+                <div class="small muted">Begin monthly contributions from ₹500.</div>
+              </div>
+              <div class="step">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="#1e3a8a" stroke-width="1.6"/></svg>
+                <div style="font-weight:800">Stay Consistent</div>
+                <div class="small muted">Rupee cost averaging reduces timing risk.</div>
+              </div>
+              <div class="step">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#2563eb" stroke-width="1.6"/></svg>
+                <div style="font-weight:800">Reach Goal</div>
+                <div class="small muted">Review & rebalance when needed.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card" style="height:100%">
+            <h4 class="center">Projected Growth Timeline</h4>
+            <div class="timeline" aria-hidden="false">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="small muted">Monthly: <strong id="tl-month">₹5,000</strong></div>
+                <div class="small muted">Return: <strong id="tl-return">12%</strong> p.a.</div>
+              </div>
+              <div class="timeline-track" id="track" role="img" aria-label="Growth timeline">
+                <!-- Milestones -->
+                <div class="milestone" style="left:10%" data-years="5">
+                  <div class="dot"></div>
+                  <div class="label">5 yrs</div>
+                </div>
+                <div class="milestone" style="left:50%" data-years="10">
+                  <div class="dot"></div>
+                  <div class="label">10 yrs</div>
+                </div>
+                <div class="milestone" style="left:90%" data-years="15">
+                  <div class="dot"></div>
+                  <div class="label">15 yrs</div>
+                </div>
+              </div>
+
+              <div class="growth-card">
+                <div>
+                  <div class="small muted">Estimated corpus</div>
+                  <div id="growth-display" class="growth-amount">≈ ₹10,30,000</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="small muted">Total invested</div>
+                  <div id="invested-display" style="font-weight:700">₹6,00,000</div>
+                </div>
+              </div>
+              <div class="small muted" style="margin-top:8px">Hover / tap on 5, 10 or 15 yrs to see figures (interactive)</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="testimonials" style="margin-top:22px">
+        <h3>Testimonials</h3>
+        <div class="test-grid">
+          <div class="card">
+            <strong>Sunaina — Gurugram</strong>
+            <p class="small muted">"Arun helped me start SIPs with a realistic plan. Highly recommended!"</p>
+          </div>
+          <div class="card">
+            <strong>Kuldeep — Gurugram</strong>
+            <p class="small muted">"Good guidance and timely follow-up. My portfolio is doing well."</p>
+          </div>
+          <div class="card">
+            <strong>Karan — Gurgaon</strong>
+            <p class="small muted">"Simple and transparent process. Paperless KYC was quick."</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <div class="card">
+          <h3>Why SIP is the Smartest Investment Strategy in India</h3>
+          <p class="muted">SIP (Systematic Investment Plan) helps investors take advantage of rupee-cost averaging and disciplined investing. Money Talks Tree offers the best SIP plans in India tailored for your goals. If you are searching for a <strong>Mutual Fund Distributor in Gurugram</strong> to start SIP for long-term wealth, Arun Kumar provides SEBI-compliant advisory and easy onboarding.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <h3>Frequently Asked Questions</h3>
+        <div style="margin-top:10px" class="grid">
+          <details>
+            <summary>How safe is SIP investing?</summary>
+            <p class="small muted">SIPs invest in mutual funds which are subject to market risk. Diversification and long-term perspective reduce risk. Consult an advisor for allocation.</p>
+          </details>
+          <details>
+            <summary>What’s the minimum SIP amount?</summary>
+            <p class="small muted">Many funds allow SIPs from ₹100–₹500 per month. At Money Talks Tree we typically recommend starting from ₹500 to build meaningful discipline.</p>
+          </details>
+          <details>
+            <summary>Can I stop/pause SIP anytime?</summary>
+            <p class="small muted">Yes — SIPs can be paused or stopped. However, consistent investing helps achieve goals faster.</p>
+          </details>
+          <details>
+            <summary>How do I select the right fund?</summary>
+            <p class="small muted">Arun reviews your goals, time horizon and risk profile to recommend the right mix of equity, debt and hybrid funds.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:22px;margin-bottom:36px">
+        <div class="card">
+          <h3 class="center">Ready to Start Your SIP?</h3>
+          <p class="center muted">Book a free call with Arun Kumar — Gurugram. Or send a WhatsApp message and we'll reply quickly.</p>
+
+          <form id="lead-form" style="margin-top:12px;display:grid;gap:8px;max-width:620px;margin-left:auto;margin-right:auto">
+            <input type="text" name="name" placeholder="Full name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="tel" name="phone" placeholder="Mobile" required />
+            <button type="submit" class="primary-cta">Talk to Arun – Book a Free Call</button>
+          </form>
+
+          <div style="margin-top:12px;text-align:center">
+            <a href="tel:+919896363001" class="secondary">📞 Call: 9896363001</a>
+            <a href="https://wa.me/919896363001" class="secondary" style="margin-left:8px">💬 WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="center">
+      <div style="margin-bottom:8px">Money Talks Tree — Arun Kumar, Gurugram</div>
+      <div class="small muted">Phone: <a href="tel:+919896363001">9896363001</a> • Disclaimer: Mutual fund investments are subject to market risks.</div>
+    </footer>
+  </div>
+
+  <a class="whatsapp-float" href="https://wa.me/919896363001?text=Hi,%20I'd%20like%20to%20know%20more%20about%20starting%20an%20SIP." target="_blank" aria-label="Chat on WhatsApp">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect rx='28' width='128' height='128' fill='%231e3a8a'/><text x='50%' y='58%' font-size='60' text-anchor='middle' fill='white' font-family='Inter'>💬</text></svg>" alt="WhatsApp"/>
+  </a>
+
+  <div class="mobile-cta">
+    <a href="tel:+919896363001">📞 Book Free SIP Consultation</a>
+  </div>
+
+  <!-- Exit intent / Timed modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" id="exit-popup">
+      <h3>Wait! Grab your FREE SIP Guide (PDF)</h3>
+      <p class="muted">Learn the 6 steps to start a SIP the right way. Enter your email to download the free guide.</p>
+      <form id="exit-form" style="display:grid;gap:8px;margin-top:8px">
+        <input type="email" id="exit-email" placeholder="Your email" required />
+        <div style="display:flex;gap:8px">
+          <button id="download-btn" class="primary-cta">Download Now</button>
+          <button id="close-modal" type="button" style="padding:10px 14px;border-radius:10px;background:#fff;border:1px solid #e6eef0">No thanks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // SIP calculator logic (future value of series)
+    function calculateSIP(monthly, years, annualReturn){
+      const n = years * 12;
+      const r = annualReturn / 100 / 12; // monthly rate
+      if(r === 0) return monthly * n;
+      const future = monthly * ( (Math.pow(1+r, n) - 1) / r ) * (1 + r);
+      return future;
+    }
+
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+    document.getElementById('calc-btn').addEventListener('click', function(e){
+      e.preventDefault();
+      const m = parseFloat(document.getElementById('sip-amount').value) || 0;
+      const y = parseFloat(document.getElementById('sip-years').value) || 0;
+      const r = parseFloat(document.getElementById('sip-return').value) || 0;
+      const val = calculateSIP(m,y,r);
+      document.getElementById('calc-result').innerText = '≈ ₹' + numberWithCommas(Math.round(val));
+      // update timeline inputs too
+      document.getElementById('tl-month').innerText = '₹' + numberWithCommas(m);
+      document.getElementById('tl-return').innerText = r + '%';
+      updateTimeline(m, r);
+    });
+
+    // Quick form and lead form — simple simulation (replace with real API integration)
+    document.getElementById('quick-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thanks! Arun will call you soon.');
+      this.reset();
+    });
+    document.getElementById('lead-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Lead received. Arun will contact you shortly.');
+      this.reset();
+    });
+
+    // Modal logic
+    let exitShown = false;
+    document.addEventListener('mouseleave', function(e){
+      if(e.clientY < 60 && !exitShown && window.innerWidth > 720){
+        showModal(); exitShown = true;
+      }
+    });
+    setTimeout(function(){ if(!exitShown){ showModal(); exitShown = true; } }, 12000);
+    function showModal(){ const b = document.getElementById('modal-backdrop'); b.style.display = 'flex'; b.setAttribute('aria-hidden', 'false'); }
+    document.getElementById('close-modal').addEventListener('click', function(){ const b = document.getElementById('modal-backdrop'); b.style.display = 'none'; b.setAttribute('aria-hidden','true'); });
+    document.getElementById('exit-form').addEventListener('submit', function(e){ e.preventDefault(); const email = document.getElementById('exit-email').value; alert('Thanks! The guide will be sent to ' + email + ' (placeholder).'); document.getElementById('modal-backdrop').style.display = 'none'; this.reset(); });
+
+    document.getElementById('modal-backdrop').addEventListener('click', function(e){ if(e.target === this){ this.style.display = 'none'; } });
+
+    // Timeline interactive
+    const milestones = document.querySelectorAll('.milestone');
+    function updateTimeline(monthly=5000, annual=12){
+      // compute for 5,10,15
+      const years = [5,10,15];
+      const results = years.map(y => {
+        const future = calculateSIP(monthly, y, annual);
+        const invested = monthly * 12 * y;
+        return {y, future: Math.round(future), invested: Math.round(invested)};
+      });
+      // default select 10 years
+      selectMilestone(results[1]);
+      // attach events to DOM
+      milestones.forEach(ms => {
+        const y = parseInt(ms.getAttribute('data-years'),10);
+        ms.onmouseenter = () => {
+          const r = results.find(rr=>rr.y===y);
+          selectMilestone(r);
+        };
+        ms.onclick = () => {
+          const r = results.find(rr=>rr.y===y);
+          selectMilestone(r);
+        };
+        ms.ontouchstart = () => {
+          const r = results.find(rr=>rr.y===y);
+          selectMilestone(r);
+        };
+      });
+    }
+    function selectMilestone(r){
+      document.getElementById('growth-display').innerText = '≈ ₹' + numberWithCommas(r.future);
+      document.getElementById('invested-display').innerText = '₹' + numberWithCommas(r.invested);
+    }
+    // init timeline with default fields
+    (function(){ const m = parseFloat(document.getElementById('sip-amount').value)||5000; const r = parseFloat(document.getElementById('sip-return').value)||12; updateTimeline(m,r); })();
+
+    // small enhancement: prefill quick form from URL params
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const phone = params.get('phone') || '';
+      const name = params.get('name') || '';
+      if(phone){ const f = document.querySelector('#quick-form input[type=tel]'); if(f) f.value = phone; }
+      if(name){ const f = document.querySelector('#quick-form input[type=text]'); if(f) f.value = name; }
+    })();
+
+  </script>
+</body>
+</html>
